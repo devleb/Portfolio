@@ -637,14 +637,14 @@
     const coinSpin = new T.Group(); coinSpin.position.y = 0.106; coinBase.add(coinSpin);
     const R = 0.046, DEPTH = 0.008;
     // round body with a purple metal rim
-    const rimMat = new T.MeshStandardMaterial({ color: "#5d2a7f", metalness: 0.75, roughness: 0.3, emissive: "#6a1b8f", emissiveIntensity: 0.25 });
-    const coinBody = new T.Mesh(new T.CylinderGeometry(R, R, DEPTH, 48), rimMat);
-    coinBody.rotation.x = Math.PI / 2; coinBody.castShadow = true; coinSpin.add(coinBody);
+    const rimMat = new T.MeshStandardMaterial({ color: "#16507a", metalness: 0.75, roughness: 0.3, emissive: "#0d6fb0", emissiveIntensity: 0.25 });
+    const coinBody = new T.Mesh(new T.CylinderGeometry(R * 0.97, R * 0.97, DEPTH, 6), rimMat);
+    coinBody.rotation.x = Math.PI / 2; coinBody.visible = false;  // the mascot logo is the token itself (transparent, no disc)
     // the logo on both faces (a light disc, so the purple stays readable)
     const logoTex = new T.TextureLoader().load(window.ASSETS.eyeToken);
     logoTex.encoding = T.sRGBEncoding; logoTex.anisotropy = 8;
-    const faceMat = new T.MeshStandardMaterial({ map: logoTex, emissiveMap: logoTex, emissive: "#ffffff", emissiveIntensity: 0.3, metalness: 0.15, roughness: 0.4 });
-    const faceGeo = new T.CircleGeometry(R * 0.93, 64);
+    const faceMat = new T.MeshStandardMaterial({ map: logoTex, emissiveMap: logoTex, emissive: "#ffffff", emissiveIntensity: 0.3, metalness: 0.15, roughness: 0.4, transparent: true, alphaTest: 0.05, side: T.DoubleSide });
+    const faceW = 2 * R * 1.5, faceGeo = new T.PlaneGeometry(faceW, faceW * 393 / 640);
     [1, -1].forEach(side => {
       const f = new T.Mesh(faceGeo, faceMat);
       f.position.z = side * (DEPTH / 2 + 0.0004); if (side < 0) f.rotation.y = Math.PI;

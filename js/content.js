@@ -9,7 +9,7 @@ window.ASSETS = {
   cv: "assets/cv/Georges-Matta-CV.pdf",
   cvFileName: "Georges-Matta-CV.pdf",
   eye: "assets/img/dynamic-eye.webp",
-  eyeToken: "assets/img/dynamic-eye-token.webp",
+  eyeToken: "assets/img/devleb-token.webp",
   sancticore: "assets/img/sancticore.svg"
 };
 
